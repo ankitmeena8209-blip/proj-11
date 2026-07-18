@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom range slider styling */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #2fd9f4;
+  cursor: pointer;
+  margin-top: -6px;
+  box-shadow: 0 0 10px rgba(47, 217, 244, 0.5);
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+input[type=range]:focus {
+  outline: none;
+}
+
+/* Scrollbar styling for form area */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Card Hover Tilt & Shine Effects */
+.player-card-container {
+  perspective: 1000px;
+}
+.player-card {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transform-style: preserve-3d;
+}
+.player-card:hover {
+  box-shadow: 0 20px 40px rgba(47, 217, 244, 0.3);
+}
+.holographic-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.3) 30%,
+    transparent 40%
+  );
+  transform: translate(-100%, -100%);
+  animation: shine 4s infinite linear;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+@keyframes shine {
+  0% { transform: translate(-100%, -100%); }
+  20% { transform: translate(100%, 100%); }
+  100% { transform: translate(100%, 100%); }
+}
+
+/* Theme Gradient Classes */
+.theme-toty { 
+  background: linear-gradient(to bottom right, #0a192f, #1a365d) !important; 
+  border-color: #3b82f6 !important; 
+}
+.theme-gold { 
+  background: linear-gradient(to bottom right, #2a2010, #5a4a20) !important; 
+  border-color: #fbbf24 !important; 
+}
+.theme-icon { 
+  background: linear-gradient(to bottom right, #1a1a1a, #3a3a3a) !important; 
+  border-color: #e5e7eb !important; 
+}
+.theme-default { 
+  background: linear-gradient(to bottom right, #1a1a24, #0a0a0f) !important; 
+  border-color: rgba(173, 198, 255, 0.3) !important; 
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glow-shadow:hover {
+  box-shadow: 0 0 20px rgba(47, 217, 244, 0.3);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(173, 198, 255, 0.3);
+}
